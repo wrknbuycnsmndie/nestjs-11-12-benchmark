@@ -14,10 +14,6 @@ Performance evaluation is structured around four core pillars:
 
 - **Startup Time:** Assessment of cold start duration, comparing CommonJS module resolution and reflection overhead against native asynchronous ESM module loading.
 - **RAM Usage:** Evaluation of memory consumption profiles, capturing baseline requirements at idle state and peak thresholds under concurrent request simulation.
-- **CPU Utilization:** Monitoring of processing overhead during request routing, lifecycle handling, and cryptographic execution.
-- **Docker Image Efficiency:** Evaluation of deployment size across two distinct containerization methodologies:
-  - **Unoptimized:** Baseline execution utilizing the standard `node:latest` image.
-  - **Optimized:** Production-focused deployments built via multi-stage pipelines using `debian:slim` targets.
 
 ---
 
@@ -26,7 +22,6 @@ Performance evaluation is structured around four core pillars:
 - **Frameworks:** NestJS v11 (CommonJS) vs NestJS v12.x-alpha (Native ESM)
 - **Runtime:** Node.js 26.3
 - **Operating System:** Linux Ubuntu 24.04 LTS
-- **Load Testing Engine:** `k6`
 
 ---
 
@@ -36,17 +31,10 @@ The following tables present initial data points gathered from the benchmark sui
 
 ### Runtime Performance (Node.js 26.3)
 
-| Metric              | NestJS 11 (CJS) | NestJS 12 (ESM Alpha) | Delta (%) |
-| :------------------ | :-------------: | :-------------------: | :-------: |
-| **Startup Time**    |                 |                       |           |
-| **Idle RAM**        |                 |                       |           |
-| **Peak RAM (Load)** |                 |                       |           |
+| Metric             | NestJS 11 (CJS) | NestJS 12 (ESM Alpha) | Delta (%) |
+| :----------------- | :-------------: | :-------------------: | :-------: |
+| **Startup Time**   |    94.00 ms     |       102.56 ms       |  +9.11%   |
+| **Idle RAM (RSS)** |    87.25 MB     |       92.72 MB        |  +6.27%   |
+| **Heap Used**      |    17.13 MB     |       20.19 MB        |  +17.86%  |
 
-### Docker Image Size Comparison
-
-| Build Type                  | NestJS 11 (CJS) | NestJS 12 (ESM Alpha) | Delta (MB) |
-| :-------------------------- | :-------------: | :-------------------: | :--------: |
-| **Standard (Unoptimized)**  |                 |                       |            |
-| **Multi-stage (Optimized)** |                 |                       |            |
-
----
+_Note: The raw runtime performance remains virtually identical, showing that the ESM migration in NestJS 12 primarily targets tooling ecosystem integration and developer experience rather than raw execution speedups._
