@@ -31,14 +31,10 @@ The following tables present initial data points gathered from the benchmark sui
 
 ### Runtime Performance (Node.js 26.3)
 
-| Metric | NestJS 11 (CJS) | NestJS 12 (ESM Alpha) | Delta (%) |
-
+| Metric             | NestJS 11 (CJS) | NestJS 12 (ESM Alpha) | Delta (%) |
 | :----------------- | :-------------: | :-------------------: | :-------: |
-
-| **Startup Time** | 94.00 ms | 102.56 ms | +9.11% |
-
-| **Idle RAM (RSS)** | 87.25 MB | 92.72 MB | +6.27% |
-
-| **Heap Used** | 17.13 MB | 20.19 MB | +17.86% |
+| **Startup Time**   |    94.00 ms     |       102.56 ms       |  +9.11%   |
+| **Idle RAM (RSS)** |    87.25 MB     |       92.72 MB        |  +6.27%   |
+| **Heap Used**      |    17.13 MB     |       20.19 MB        |  +17.86%  |
 
 _Note: The raw runtime performance remains virtually identical, showing that the ESM migration in NestJS 12 primarily targets tooling ecosystem integration and developer experience rather than raw execution speedups._
